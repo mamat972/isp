@@ -56,3 +56,12 @@ for ETUDIANT in "${ETUDIANTS[@]}"; do
     fi
 done
 ```
+
+<img width="440" height="303" alt="image" src="https://github.com/user-attachments/assets/1a0bff6e-3717-417f-9b38-008b141117dc" />
+<img width="299" height="69" alt="image" src="https://github.com/user-attachments/assets/d5f9a927-b78f-4b3c-929b-9bfb07c4b129" />
+<img width="445" height="55" alt="image" src="https://github.com/user-attachments/assets/7c223a58-3c03-4ec7-8a52-ff17970b7267" />
+<img width="343" height="22" alt="image" src="https://github.com/user-attachments/assets/1b7dfa45-1bfe-469e-bda0-cf6470723ca0" />
+<img width="275" height="31" alt="image" src="https://github.com/user-attachments/assets/d2f91283-cc9b-494b-b465-8f8a5f3e2c92" />
+
+
+<img width="275" height="31" alt="image" src="https://github.com/user-attachments/assets/1e975d95-b8ab-4f09-bbb5-baebbbc97d85" />

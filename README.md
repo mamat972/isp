@@ -18,6 +18,11 @@ Para instalar Ubuntu Server con una interfaz gráfica (GUI), primero debe instal
 
 
 # Palier 1(bis) – Résumé du Projet (Livrable)
+
+# Français
+
+Ce projet formalise le déploiement d'une plateforme de bureaux distants sécurisée sur un serveur Linux centralisé (via un hyperviseur comme Proxmox ou KVM), destinée à fournir un environnement d'apprentissage homogène et jetable pour les étudiants. Une machine virtuelle Ubuntu Server y est configurée avec l'environnement de bureau léger XFCE et le serveur xrdp, optimisant l'usage des ressources physiques. Les étudiants s'y connectent en toute simplicité depuis des clients légers du réseau de l'école via le protocole standard RDP, garantissant un accès fluide, isolé et standardisé à leurs sessions de TP et d'examens.
+
 # **English:**
 
 This project formalizes the deployment of a secure remote desktop platform on a centralized Linux server (via a hypervisor such as Proxmox or KVM), designed to provide a homogeneous and disposable learning environment for students. An Ubuntu Server virtual machine is configured with the lightweight XFCE desktop environment and the xrdp server, optimizing physical resource usage. Students connect to it seamlessly from thin clients on the school network via the standard RDP protocol, ensuring fluid, isolated, and standardized access to their lab and exam sessions.

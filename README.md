@@ -1,0 +1,58 @@
+# Palier 1 – INSTALLATION ISO SUR VMWARE ESXI & SCHEMA RESEAU SIMPLE
+
+Pour installer Ubuntu Server avec une interface graphique (GUI), vous devez d'abord installer le système de base via l'ISO standard, puis exécuter la commande sudo apt update && sudo apt install ubuntu-desktop pour installer l'environnement GNOME par défaut, ou opter pour une version plus légère avec tasksel (comme lubuntu-desktop ou xfce4). Pour une connexion fluide à Google Workspace, l'environnement de bureau GNOME est le plus recommandé car il intègre nativement la gestion des « Comptes en ligne » (Online Accounts) dans ses paramètres, permettant de synchroniser facilement Google Drive, Agenda et les e-mails directement avec le gestionnaire de fichiers et les applications locales sans configuration complexe.
+
+Voici la comparaison directe entre l'architecture envisagée (VMware ESXi + Ubuntu Server) et la solution Linux Terminal Server Project (LTSP) pour votre projet étudiant :
+Critère
+VMware ESXi + Ubuntu Server (Bureaux Distants / VDI)
+Linux Terminal Server Project (LTSP)
+Concept Central
+Chaque étudiant se connecte à sa propre machine virtuelle (VM) indépendante hébergée sur l'hyperviseur ESXi.
+Les postes légers démarrent directement via le réseau (netboot) à partir d'une image système unique partagée sur le serveur.
+Gestion des Ressources
+Lourde. ESXi doit allouer des ressources fixes (CPU, RAM, Disque) par VM, ce qui limite le nombre d'étudiants simultanés sur du matériel réemployé.
+Très optimisée. Le serveur centralise l'authentification et le stockage, mais les clients légers peuvent utiliser leur propre processeur/RAM pour exécuter les tâches (si besoin).
+Maintenance & Mises à jour
+Complexe. Il faut gérer, cloner, sécuriser et mettre à jour de multiples machines virtuelles Linux ou configurer un template VDI lourd.
+Ultra-simple. Il suffit de maintenir et de mettre à jour une seule image système maître sur le serveur pour que tous les postes légers en profitent instantanément.
+Adaptabilité aux Examens
+Excellente. Facile d'isoler complètement le réseau d'une VM spécifique ou de figer son état pour un examen.
+Bonne. L'image réseau est en lecture seule (via squashfs/overlayfs), ce qui garantit qu'un étudiant retrouve un environnement propre à chaque redémarrage.
+Dépendance Réseau
+Moyenne. Nécessite une bonne connexion réseau (RDP/VNC/SSH) pour l'affichage fluide du bureau distant.
+Critique. Si le réseau local ou le serveur LTSP tombe en panne, aucun poste léger ne peut démarrer ou fonctionner.
+
+# Palier 1(bis) – Résumé du Projet (Livrable)
+
+# Sur l’hyperviseur :
+
+```bash
+#!/bin/bash
+# Liste des étudiants à inscrire (Format: "prenom.nom")
+ETUDIANTS=("jean.dupont" "marie.curie" "lucas.martin")
+
+# Mot de passe temporaire par défaut
+PASSWORD_PAR_DEFAUT="Changement2026!"
+
+for ETUDIANT in "${ETUDIANTS[@]}"; do
+    # Vérifier si l'utilisateur existe déjà
+    if id "$ETUDIANT" &>/dev/null; then
+        echo "L'étudiant $ETUDIANT existe déjà."
+    else
+        # Création de l'utilisateur avec son dossier personnel et le shell bash
+        sudo useradd -m -s /bin/bash "$ETUDIANT"
+        
+        # Attribution du mot de passe par défaut (l'étudiant devra le changer)
+        echo "ETUDIANT:PASSWORD_PAR_DEFAUT" | sudo chpasswd
+        
+        # Optionnel : Forcer le changement de mot de passe à la première connexion
+        sudo chage -d 0 "$ETUDIANT"
+        
+        # Création d'un dossier de rendu de TP spécifique dans son espace
+        sudo mkdir /home/$ETUDIANT/tp_rendus
+        sudo chown -R ETUDIANT:ETUDIANT /home/$ETUDIANT/tp_rendus
+        
+        echo "Compte créé avec succès pour : $ETUDIANT"
+    fi
+done
+```

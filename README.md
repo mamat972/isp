@@ -79,4 +79,3 @@ done
 ---
 <img width="275" height="31" alt="image" src="https://github.com/user-attachments/assets/d2f91283-cc9b-494b-b465-8f8a5f3e2c92" />
 
-<img width="275" height="31" alt="image" src="https://github.com/user-attachments/assets/1e975d95-b8ab-4f09-bbb5-baebbbc97d85" />

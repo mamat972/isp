@@ -1,7 +1,19 @@
 # Palier 1 – INSTALLATION ISO SUR VMWARE ESXI & SCHEMA RESEAU SIMPLE
 
+# Français
 Pour installer Ubuntu Server avec une interface graphique (GUI), vous devez d'abord installer le système de base via l'ISO standard, puis exécuter la commande sudo apt update && sudo apt install ubuntu-desktop pour installer l'environnement GNOME par défaut, ou opter pour une version plus légère avec tasksel (comme lubuntu-desktop ou xfce4). Pour une connexion fluide à Google Workspace, l'environnement de bureau GNOME est le plus recommandé car il intègre nativement la gestion des « Comptes en ligne » (Online Accounts) dans ses paramètres, permettant de synchroniser facilement Google Drive, Agenda et les e-mails directement avec le gestionnaire de fichiers et les applications locales sans configuration complexe.
 
+# **English:**
+
+To install Ubuntu Server with a graphical interface (GUI), you must first install the base system using the standard ISO, then run the command `sudo apt update && sudo apt install ubuntu-desktop` to install the default GNOME environment, or opt for a lighter version with tasksel (such as lubuntu-desktop or xfce4). For seamless Google Workspace integration, the GNOME desktop environment is most recommended as it natively integrates "Online Accounts" management in its settings, allowing easy synchronization of Google Drive, Calendar, and emails directly with the file manager and local applications without complex configuration.
+
+---
+
+# **Español:**
+
+Para instalar Ubuntu Server con una interfaz gráfica (GUI), primero debe instalar el sistema base mediante la ISO estándar, luego ejecutar el comando `sudo apt update && sudo apt install ubuntu-desktop` para instalar el entorno GNOME predeterminado, u optar por una versión más ligera con tasksel (como lubuntu-desktop o xfce4). Para una integración fluida con Google Workspace, el entorno de escritorio GNOME es el más recomendado ya que integra nativamente la gestión de "Cuentas en línea" en su configuración, permitiendo sincronizar fácilmente Google Drive, Calendario y correos electrónicos directamente con el gestor de archivos y las aplicaciones locales sin configuración compleja.
+
+---
 Voici la comparaison directe entre l'architecture envisagée (VMware ESXi + Ubuntu Server) et la solution Linux Terminal Server Project (LTSP) pour votre projet étudiant :
 Critère
 VMware ESXi + Ubuntu Server (Bureaux Distants / VDI)

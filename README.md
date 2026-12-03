@@ -14,28 +14,19 @@ To install Ubuntu Server with a graphical interface (GUI), you must first instal
 Para instalar Ubuntu Server con una interfaz gráfica (GUI), primero debe instalar el sistema base mediante la ISO estándar, luego ejecutar el comando `sudo apt update && sudo apt install ubuntu-desktop` para instalar el entorno GNOME predeterminado, u optar por una versión más ligera con tasksel (como lubuntu-desktop o xfce4). Para una integración fluida con Google Workspace, el entorno de escritorio GNOME es el más recomendado ya que integra nativamente la gestión de "Cuentas en línea" en su configuración, permitiendo sincronizar fácilmente Google Drive, Calendario y correos electrónicos directamente con el gestor de archivos y las aplicaciones locales sin configuración compleja.
 
 ---
-Voici la comparaison directe entre l'architecture envisagée (VMware ESXi + Ubuntu Server) et la solution Linux Terminal Server Project (LTSP) pour votre projet étudiant :
-Critère
-VMware ESXi + Ubuntu Server (Bureaux Distants / VDI)
-Linux Terminal Server Project (LTSP)
-Concept Central
-Chaque étudiant se connecte à sa propre machine virtuelle (VM) indépendante hébergée sur l'hyperviseur ESXi.
-Les postes légers démarrent directement via le réseau (netboot) à partir d'une image système unique partagée sur le serveur.
-Gestion des Ressources
-Lourde. ESXi doit allouer des ressources fixes (CPU, RAM, Disque) par VM, ce qui limite le nombre d'étudiants simultanés sur du matériel réemployé.
-Très optimisée. Le serveur centralise l'authentification et le stockage, mais les clients légers peuvent utiliser leur propre processeur/RAM pour exécuter les tâches (si besoin).
-Maintenance & Mises à jour
-Complexe. Il faut gérer, cloner, sécuriser et mettre à jour de multiples machines virtuelles Linux ou configurer un template VDI lourd.
-Ultra-simple. Il suffit de maintenir et de mettre à jour une seule image système maître sur le serveur pour que tous les postes légers en profitent instantanément.
-Adaptabilité aux Examens
-Excellente. Facile d'isoler complètement le réseau d'une VM spécifique ou de figer son état pour un examen.
-Bonne. L'image réseau est en lecture seule (via squashfs/overlayfs), ce qui garantit qu'un étudiant retrouve un environnement propre à chaque redémarrage.
-Dépendance Réseau
-Moyenne. Nécessite une bonne connexion réseau (RDP/VNC/SSH) pour l'affichage fluide du bureau distant.
-Critique. Si le réseau local ou le serveur LTSP tombe en panne, aucun poste léger ne peut démarrer ou fonctionner.
+<img width="720" height="889" alt="image" src="https://github.com/user-attachments/assets/70ab1248-dea5-4c2d-b1d9-d05cd96448e1" />
+
 
 # Palier 1(bis) – Résumé du Projet (Livrable)
+# **English:**
 
+This project formalizes the deployment of a secure remote desktop platform on a centralized Linux server (via a hypervisor such as Proxmox or KVM), designed to provide a homogeneous and disposable learning environment for students. An Ubuntu Server virtual machine is configured with the lightweight XFCE desktop environment and the xrdp server, optimizing physical resource usage. Students connect to it seamlessly from thin clients on the school network via the standard RDP protocol, ensuring fluid, isolated, and standardized access to their lab and exam sessions.
+
+---
+
+# **Español:**
+
+Este proyecto formaliza el despliegue de una plataforma segura de escritorios remotos en un servidor Linux centralizado (mediante un hipervisor como Proxmox o KVM), destinada a proporcionar un entorno de aprendizaje homogéneo y desechable para los estudiantes. Una máquina virtual Ubuntu Server se configura con el entorno de escritorio ligero XFCE y el servidor xrdp, optimizando el uso de los recursos físicos. Los estudiantes se conectan a ella sin dificultad desde clientes ligeros de la red escolar mediante el protocolo RDP estándar, garantizando un acceso fluido, aislado y estandarizado a sus sesiones de prácticas y exámenes.
 # Sur l’hyperviseur :
 
 ```bash
